@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="465.12pt" height="218.32164pt" viewBox="0 0 465.12 218.32164" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T18:55:44.462155</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 218.32164 
+L 465.12 218.32164 
+L 465.12 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 42.84 192.99492 
+L 42.84 25.34436 
+" clip-path="url(#p057ec3a87f)" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #c9d2db; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 132.12 192.99492 
+L 132.12 25.34436 
+" clip-path="url(#p057ec3a87f)" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #c9d2db; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 228.096 192.99492 
+L 228.096 25.34436 
+" clip-path="url(#p057ec3a87f)" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #c9d2db; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 321.84 192.99492 
+L 321.84 25.34436 
+" clip-path="url(#p057ec3a87f)" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #c9d2db; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 411.12 192.99492 
+L 411.12 25.34436 
+" clip-path="url(#p057ec3a87f)" style="fill: none; stroke-dasharray: 1.5,2.475; stroke-dashoffset: 0; stroke: #c9d2db; stroke-width: 1.5"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle; fill: #1f2933" x="42.84" y="17.361" transform="rotate(-0 42.84 17.361)">Merchant</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle; fill: #1f2933" x="132.12" y="17.361" transform="rotate(-0 132.12 17.361)">Payer app</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle; fill: #1f2933" x="228.096" y="17.361" transform="rotate(-0 228.096 17.361)">Issuer</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle; fill: #1f2933" x="321.84" y="17.361" transform="rotate(-0 321.84 17.361)">Switch</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle; fill: #1f2933" x="411.12" y="17.361" transform="rotate(-0 411.12 17.361)">Acquirer</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 44.842588 37.3194 
+Q 87.481151 37.3194 128.945779 37.3194 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 124.745779 35.2194 
+L 128.945779 37.3194 
+L 124.745779 39.4194 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle" x="87.48" y="32.3298" transform="rotate(-0 87.48 32.3298)">Present / scan</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 134.120476 63.26532 
+Q 180.108773 63.26532 224.923134 63.26532 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 220.723134 61.16532 
+L 224.923134 63.26532 
+L 220.723134 65.36532 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle" x="180.108" y="58.27572" transform="rotate(-0 180.108 58.27572)">Authenticate / initiate</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 230.095727 89.21124 
+Q 274.96693 89.21124 318.664198 89.21124 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 314.464198 87.11124 
+L 318.664198 89.21124 
+L 314.464198 91.31124 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle" x="274.968" y="84.22164" transform="rotate(-0 274.968 84.22164)">Validated request</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 323.842588 113.16132 
+Q 366.481151 113.16132 407.945779 113.16132 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 403.745779 111.06132 
+L 407.945779 113.16132 
+L 403.745779 115.26132 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle" x="366.48" y="108.17172" transform="rotate(-0 366.48 108.17172)">Forward</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 409.117616 139.10724 
+Q 319.608095 139.10724 231.272509 139.10724 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 235.472509 141.20724 
+L 231.272509 139.10724 
+L 235.472509 137.00724 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle" x="319.608" y="134.11764" transform="rotate(-0 319.608 134.11764)">Result through switch</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 226.095524 165.05316 
+Q 180.107227 165.05316 135.292866 165.05316 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 139.492866 167.15316 
+L 135.292866 165.05316 
+L 139.492866 162.95316 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle" x="180.108" y="160.06356" transform="rotate(-0 180.108 160.06356)">Display result</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 409.122265 189.00324 
+Q 226.980171 189.00324 46.012012 189.00324 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 50.212012 191.10324 
+L 46.012012 189.00324 
+L 50.212012 186.90324 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle" x="226.98" y="184.01364" transform="rotate(-0 226.98 184.01364)">Merchant confirmation via provider</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p057ec3a87f">
+   <rect x="9.36" y="9.37764" width="446.4" height="199.584"/>
+  </clipPath>
+ </defs>
+</svg>

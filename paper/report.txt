@@ -1,0 +1,71 @@
+# Research Technical Report
+@subtitle Deconstructing QRIS
+@label Evidence, source review, experimental measurements, and verification | 12 December 2026
+
+## Executive Summary
+The audit pinned commit {{PIN}} and reviewed all six first-party files, four direct dependencies and the lock inventory [16]. The repository illustrates local QR presentation and status display. A code-derived checksum and a locally displayed status provide different evidence from a provider’s recorded payment and merchant bank credit. Public sources and the reproducible tests support targeted conclusions about structure and state. Participant-specific routing and production settlement remain unobserved.
+
+## 1. Evidence integrity and applicability
+The 2019 regulation identifies payment service providers, switching entities, merchant aggregators and the NMR. The 2025 amendment should be consulted with the original text. Bank Indonesia’s channel guide substantiates who supplies the amount in static and dynamic MPM. The ASPI bulletin catalog establishes an industry concern with amount checks and notifications. The analyzed regulation describes a distribution process for detailed QRIS materials, which could not be obtained here [1]–[4]. Fig. 1 places the documented roles in a conceptual topology. Repository and provider claims apply to the named implementation or product only.
+
+Bank Indonesia Regulation No. 10 of 2025 on the Payment System Industry took effect on 31 March 2026. It covers industry structure, infrastructure, governance, risk management and oversight. Its transitional provisions allow existing payment system standards to continue where consistent with the regulation [17]. The QRIS-specific regulatory references are PADG 21/18/PADG/2019 and its third amendment [1], [2]. Verification of QRIS payload fields and operating rules requires the applicable technical and operational specifications.
+@figure 1
+
+A normalized distinction was applied to every result. Observations derived from source inspection are bounded to the Git tree. Numerical outputs carry a clear type such as experiment, simulation, model prediction or measurement. The results support functional comparisons and cannot substitute for certification. The literature search includes the screened venues, publication dates, DOIs and record limits in LITERATURE_REVIEW.md and EVIDENCE_REGISTER.csv.
+
+## 2. Protocol evaluation
+The EMV MPM baseline uses character-count length, UTF-8 encoding, bounded templates, a leading format object and a trailing checksum [5], [6]. Figs. 2–4 and Table I show the field and workflow distinctions. Merchant account ranges support payment-system namespaces. Merchant-facing labels can share a code with routing-related attributes, but label display does not validate the merchant’s enrollment. Use the amount together with the currency and verify decimal representation under the currency and profile rules.
+@figure 2
+@table tags
+@figure 3
+@figure 4
+
+## 3. Transaction and accounting design
+The sequence in Fig. 5 begins with QR presentation and proceeds through payer confirmation, issuer-side checks, logical network forwarding and result delivery. The authorization path authenticates the requester according to the issuer’s policy and evaluates the payment instruction according to expected merchant, funding and controls. The exact relative order of network and issuer checks can vary. Confirmation is linked to an independently retrievable transaction record. An order ledger should reconcile that record before fulfilment. Fig. 6 models the evidence artefacts. A distinct state transition is required for clearing, participant settlement and disbursement (Figs. 7–9) [1], [3], [7], [12]–[15].
+
+A simple reconciliation invariant is gross payable less fees plus signed adjustments equals the net payout, tested at transaction or batch level according to the provider report. A merchant can tie the provider payout reference, value date and net amount to credited bank entries and account for unresolved variances separately. Clearing can yield net obligations. Settlement timing and availability to the merchant depend on the scheme and product contract [7], [14].
+@figure 5
+@figure 6
+@figure 7
+@figure 8
+@figure 9
+
+## 4. Implementation evidence
+The manifest declares express, body-parser, qrcode and socket.io. Table II compares version ranges, lock resolution and tracked vendored metadata. The root and the vendor tree are pinned by Git. The six first-party blob IDs are in data/summary.json. Source anchors and observed control-flow limits are in SOURCE_AUDIT.md. Fig. 10 decomposes the application.
+@table deps
+@figure 10
+
+The generation path checks a minimum length and numeric coercion before serializing a QR image. Its pattern matching ignores nested scopes. The format indicator normally precedes the initiation-method object, so a beginning-of-string search for that method misses conforming root order. The image response establishes rendering only. The source supports no creation call to register the provider checkout, payer authorization, or an acquirer-generated record. Upstream unit checks cover its pure checksum and ID helpers. End-to-end runtime execution was outside the harness.
+
+The status path consumes an asserted order and state, updates a volatile mapping and emits to connected clients. The browser retains one suffix for the currently displayed item and conditionally displays the event. The audit found no documentary bridge to the provider’s own transaction reference [15], [16]. Reliable design requires separating merchant order ID, provider payment ID and event ID, preserving each at its correct scope. A machine-readable payment reference within the payload, where supported, still needs verification against the provider record.
+
+## 5. Experimental configuration and results
+Python {{PYTHON}}, Node {{NODE}}, Windows 11 build {{BUILD}} and AMD Ryzen 5 5500U with 12 logical processors were used. The run timestamp and script SHA-256 are in data/summary.json. Seed 421912 controls uniform draws and seed 421913 controls bootstrap sampling. Timings are per-call averages over batches of 500 calls after 500 warm-up calls for each operation and size. Scheduling, power state, warm caches and interpreter overhead can affect the results. Local latencies neither predict wallet scan performance nor measure network authorization time. Table III and Fig. 11 present the two measured operations.
+@table timing
+@figure 11
+
+E1 agreed with all {{TLV_N}} labels. Fixtures include length, scope, duplicate and malformed cases. E2 verified the fixed CRC and found two Unicode divergences against the pinned helper. Table IV reports exact values on inert inputs. {{ROUNDTRIP}}
+@table vectors
+
+E3 follows (1). Fig. 12 and Table V report results. With independent uniform assignment, the exact expectation for a group of 256 is {{THEORY}}. The measured proportion for that group is {{COLLISION}} (Wilson 95% CI {{COLLISION_CI}}). The interval is pointwise. It excludes the model value at this group size, illustrating stochastic variation across multiple comparisons. A repeated message always gives the same CRC, even though a later payment intent using that presentation can be distinct.
+@equation collision
+@table collisions
+@figure 12
+
+## 6. Security controls and decision criteria
+The matrix in Fig. 13 illustrates relative priority, assuming a merchant treats the local display as trusted. Likelihood is conditional on exposure and use of that display. Impact is high when erroneous fulfilment, receipt misallocation or merchant redirection could follow. Matrix positions are expert judgments from code inspection, without estimated incident probabilities.
+
+Authenticate provider observations under the actual contract and independently confirm high-value receipt decisions. Bind each payment to a business order and persist an event identity or a stable deduplication key. Enforce monotonic state transitions and handle reversals through explicit records. Use scoped event delivery and restart-safe storage. Check the payee in the payer interface and replace tampered merchant signage. Keep audit evidence for provider and merchant reconciliation [13]–[15].
+@figure 13
+
+E4 compared a notice-only heuristic with a bound lookup against 14 labelled scenarios. Fig. 14 and Table VI summarize true and false decisions. The simulated ledger accepted one receipt, rejected both a duplicate and a late pending transition, cleared and settled gross 125 synthetic units, and disbursed 123 with a 2-unit fee. The trusted snapshot assumption explains the bound rule’s score on these fixtures. No rate generalizes to merchant operations.
+@table recon
+@figure 14
+
+## 7. Interpretation, limitations and open evidence
+The evidence supports a layered model and specific weaknesses in a pinned implementation. Authorization, settlement and merchant payout require sources beyond a QR image and its checksum. The unavailable details include the QRIS MPM implementation profile, switch message schemas, acquirer routing logic, network counterparty arrangements and internal GoPay Merchant status interfaces. The run did not certify interoperability and gives no production latency or security validation. Pending work includes authorized provider acceptance and contract-backed status tests, vendor dependency advisories and full vendor audit, multi-host replication and participant-supervised settlement observations.
+
+@references
+
+## Appendix A. Artifact map
+METHODOLOGY.md defines the test design and hypotheses. SOURCE_AUDIT.md maps findings to pinned source. LITERATURE_REVIEW.md and EVIDENCE_REGISTER.csv support documentary traceability. The README lists commands and package versions. The six CSV datasets, summary and ledger JSON, host logs and 14 exported figures make the analysis reviewable and reproducible.

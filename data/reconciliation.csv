@@ -1,0 +1,15 @@
+case,status_only,verified,record_mode,label
+confirm,True,True,paid,True
+duplicate_observation,True,True,paid,True
+late_pending_observation,True,True,paid,True
+lost_notice,False,True,paid,True
+missing_record,True,False,missing,False
+amount_mismatch,True,False,amount,False
+currency_mismatch,True,False,currency,False
+merchant_mismatch,True,False,merchant,False
+transaction_mismatch,True,False,transaction,False
+order_mismatch,True,False,order,False
+pending,False,False,pending,False
+expired,False,False,expired,False
+declined,False,False,declined,False
+reversed,True,False,reversed,False

@@ -1,0 +1,93 @@
+# Deconstructing QRIS
+@subtitle Payment protocols, transaction processing, and security
+@label IEEE-style research manuscript | 12 December 2026
+
+## Abstract
+Quick Response Code Indonesian Standard (QRIS) enables participating payment applications to use a common merchant-presented interface across Indonesian providers. This study examines the separation between that interface, the provider payment record and subsequent accounting. Evidence comes from public regulation, the EMV merchant-presented specification, industry documentation, a commit-pinned JavaScript case study and offline experiments. The case study generates an image and calculates a checksum locally. Its browser derives the order correlation value from a 16-bit checksum, while the notification path has no demonstrated binding to a provider order. Controlled tests confirmed ASCII checksum agreement and divergence on two non-ASCII laboratory inputs. A bounded reconciliation model made {{VERIFIED_HITS}} correct decisions in {{RECON_N}} labelled scenarios, compared with {{NOTICE_HITS}} for a notice-only rule. The comparison concerns constructed fixtures. The evidence supports evaluating payload correctness, authoritative payment state and settlement as distinct properties.
+
+## Keywords
+QRIS, EMVCo, merchant-presented mode, electronic payments, transaction binding, reconciliation, interoperability.
+
+## I. Introduction
+An interoperable payment channel reduces the need for merchants to maintain a separate acceptance code for each payer application. QRIS was established in 2019 to address fragmentation in Indonesia’s retail QR payments [1]. Bank Indonesia documents static and dynamic merchant-presented mode (MPM), in addition to consumer-presented mode (CPM) [2], [3]. This investigation addresses domestic purchase flows initiated through MPM. ASPI’s MPM bulletin catalog identifies merchant presentation, acquirer checks and notifications as distinct industry concerns [4].
+
+The investigation asks how the scheme interoperates (RQ1), how it represents payment data (RQ2), how payment progresses through authorization and settlement (RQ3), how a specific implementation aligns with documented requirements (RQ4), what local transformation can establish relative to a provider checkout (RQ5), and where security and reliability fail (RQ6). The study treats public documents as evidence for their own scope. The case study supplies implementation evidence only.
+
+## II. Literature Review and Related Work
+The primary technical baseline is EMV QRCPS MPM v1.1, verified through the publisher catalog and a clause-text mirror [5], [6]. CPMI describes clearing as the exchange and reconciliation of information before settlement, potentially including netting. It also documents the diversity of arrangements for funding and settling fast payments [7]. Its vocabulary is used here without inferring that QRIS runs on any particular rail.
+
+Zhang traces the institutional development of interoperability and its relationship to EMVCo [8]. Almunawar studies the two-sided QRIS ecosystem [9]. Rusydi et al. examine continued use in a purposive survey, while Gunawan et al. apply a technology acceptance model [10], [11]. These studies inform governance and adoption. Evidence about cryptographic controls or order finality requires technical documents, source evidence or direct observation. Provider-specific examples are drawn from Midtrans charge, notification and payout guidance and GoPay transaction history [12]–[15]. The search protocol and disposition by venue are in LITERATURE_REVIEW.md.
+
+## III. Technical Background
+A payment instrument or funding source supplies purchasing value, for example an account or electronic-money balance. A channel provides the customer interface that initiates a payment using that source. A payer application can read a QRIS symbol and initiate through its issuer. The acquirer supports merchant acceptance. Gateway and processor services can combine order APIs, integration transport, operational processing or reporting. Contractual responsibility for each role varies by participant [1], [3], [7], [12].
+
+A QR symbol encodes a bitstream and includes optical error correction. A reader decodes it to text, after which the payment application interprets the data. EMV standardizes the merchant-to-device representation. Specific messaging after scanning is outside that specification [5], [6]. A successful scan, a valid TLV payload and successful payment each require separate evidence.
+
+## IV. QRIS Payment System Architecture
+The original regulation identifies front-end providers, switching agencies, merchant aggregators and the National Merchant Repository (NMR) administrator. Its explanatory notes assign forwarding between providers to switching agencies and describe merchant-side notification and delivery of proceeds under provider or aggregator roles [1]. Bank Indonesia describes cross-provider acceptance and the consumer workflow [3]. Merchant registration records support identification. Public evidence does not establish a synchronous consultation of the NMR on every scan. Financial institutions may act as issuers, acquirers or settlement participants. Multiple roles can be performed by one entity.
+
+Bank Indonesia Regulation No. 10 of 2025 on the Payment System Industry took effect on 31 March 2026. It provides the broader regulatory framework for payment providers and infrastructure, including governance, risk management and oversight [17]. PADG 21/18/PADG/2019 and its third amendment provide the QRIS-specific regulatory context [1], [2]. Payload fields and participant message rules require the applicable technical and operational specifications.
+
+Fig. 1 models ecosystem responsibilities. Specific participant links and transaction ordering in Figs. 1 and 5 are conceptual. An on-us payment and a payment routed between providers may follow different paths. No routing field map, switch trace, clearing schedule or bank posting record was available.
+@figure 1
+
+## V. Protocol and Transaction Processing Analysis
+Fig. 2 and Table I summarize the EMV MPM baseline. Each object has a two-digit ID, two-digit decimal length and value. The length counts characters. The encoded UTF-8 byte count can differ. IDs are unique in each scope. Templates give child IDs local meaning and are bounded by the parent length. ID 00 starts the payload and ID 63 finishes it under the baseline. A generic parser needs structural checks before any scheme-specific validation [5], [6].
+@figure 2
+@table tags
+
+CRC-16 covers the ordered payload through the checksum object’s ID and length, with its value excluded. The EMV profile uses polynomial 0x1021 and initialization 0xFFFF. The check can detect accidental corruption. Its public computation and small output provide neither origin authentication nor fresh order identity [5], [6]. An image encoder accepts text input independently of whether the result represents a valid payment. Fig. 3 gives the laboratory TLV representation. Fig. 4 compares who supplies the transaction value in the BI-documented workflows.
+@figure 3
+@figure 4
+
+At initiation the merchant displays a reusable code or obtains and presents a code containing the merchant-set amount. The payer app scans, decodes, validates and presents payee information. Merchant identifiers and participant records support merchant identification. The customer confirms and authenticates through the issuer’s process. The issuer applies authorization controls such as funding and risk checks. For an inter-provider purchase, relevant messages route through switching and acquiring roles. The outcome can propagate to the customer and merchant. Confirmation describes a provider-side state, after which reconciliation compares expected orders with payment records and later checks amount, fees, adjustments and payouts. Clearing determines obligations, settlement discharges obligations under the applicable arrangement, and disbursement credits the merchant under its provider contract [1], [3], [4], [7], [12]–[15]. Fig. 5 orders these steps for an illustrative purchase. Fig. 9 distinguishes the accounting layers.
+@figure 5
+@figure 6
+@figure 7
+@figure 8
+@figure 9
+
+## VI. Research Methodology
+The review screened official and academic material by relevance to the research questions and verification of authorship or issuing body. It included primary standards, regulatory records, public research, peer-reviewed work and provider documentation. The evidence register labels each source’s limitations. The complete first-party tree and dependency metadata at the pinned Git revision were examined [16]. Code observations were rechecked against pinned source anchors and benign isolated helper execution. The reference application and payment endpoints were never exercised.
+
+The offline design recorded six experiment groups in METHODOLOGY.md before execution. These covered inert TLV validation, fixed checksum verification and encoding comparison, a collision model, synthetic reconciliation and lifecycle transitions, local benchmark timing, and a nonpayment QR image round trip. A fixed seed governed the collision simulations and bootstrap resampling. Benchmark measurements used 35 batches of 500 calls per operation at each size. Precise environment and item-level outputs are in the reproducibility package.
+
+## VII. Reference Implementation Investigation
+The case study used commit {{PIN}} [16]. Express serves the application and hosts two paths. The generation path ingests the caller’s text and amount, coerces the amount, applies local string edits, computes a checksum, and passes text to qrcode for PNG encoding. The browser builds the summary from the response. The notification path updates a process-memory map and broadcasts a status event through Socket.IO. The browser associates that event with its current four-character suffix. A status reader exists on the server but is unused by the supplied browser. Fig. 10 shows both data paths.
+
+The anchored initiation-method search assumes the method occurs at the start, which conflicts with the EMV requirement that the format indicator occurs first. Currency and amount operations use substring searches without respecting root or template boundaries. The generation handler checks a minimum input length and positivity after integer coercion. It lacks validation of incoming CRC, field uniqueness, template completeness and amount representation. The browser’s display parser can silently accept incomplete or repeated fields. The code uses UTF-16 code units as checksum inputs. This explains the agreement for ASCII vectors and divergence from CRC over UTF-8 on the non-ASCII fixtures (Table II). The public code establishes no provider creation call or independent provider transaction identity [5], [6], [16].
+@figure 10
+
+## VIII. Experimental Results
+The bounded TLV parser agreed with all {{TLV_N}} fixture labels. The inert static fixture omitted the amount and its dynamic counterpart contained one. The fixed CRC check produced 29B1 for the canonical ASCII test vector and rejected its fixed alteration. The two ASCII vectors agreed across implementations. The precomposed and supplementary Unicode inputs yielded different checksum values when measured with the pinned helper and the independent UTF-8 implementation. {{ROUNDTRIP}}
+@table vectors
+
+For n uniformly and independently assigned labels in a space of M = 65,536, the probability of at least one repeated label is given by (1) for 1 ≤ n ≤ M. For n > M it is one.
+@equation collision
+At n = 256 the model gives {{THEORY}}. The seeded simulation measured {{COLLISION}} (Wilson 95% CI {{COLLISION_CI}}). That interval excludes the exact model value in this run. It is a pointwise interval, and a single discrepancy in several comparisons is compatible with sampling variation. The experiment does not estimate the distribution of QRIS payload checksums. For 100 repetitions of identical inert input there was one distinct checksum, as deterministic reuse predicts. Fig. 12 and Table III report the simulation.
+@table collisions
+
+The 14-case reconciliation set included missing notifications, stale or repeated observations, identifier and value discrepancies and terminal states. Status alone produced seven false receipts and one missed receipt. The independent lookup with full binding made zero errors on this constructed set. The trace applied the receipt transition once, recorded gross settlement later and recorded the fee and payout only on disbursement. Figs. 6, 7, 9 and 14 illustrate this separation. Local timing for the parser ranged from {{TLV_FIRST}} to {{TLV_LAST}} µs per call between the smallest and largest fixture sizes. The CRC measurements ranged from {{CRC_FIRST}} to {{CRC_LAST}} µs per call. These are medians of batch means. Fig. 11 reports within-run bootstrap intervals.
+@figure 11
+@figure 12
+
+## IX. Security Analysis
+Fig. 8 separates physical presentation from participant messaging, merchant verification and accounting. Substituting the displayed QR can misdirect an initial payment intent. Merchant identity confirmation in the payer UI and reconciliation against the intended merchant are relevant controls. The checksum is a local integrity check, and cannot establish who presented the code. The source supplies no provider callback authentication checks, transition controls or replay tracking. Its memory state and global event fan-out create ordering, isolation and restart concerns. The code findings concern this commit. Fig. 13 records conditional qualitative ratings for a deployment that uses the observed paths as payment evidence.
+
+At the merchant trust boundary, an authenticated provider status lookup can resolve an absent or conflicting notice. Provider-mandated verification, account-scoped delivery, stable provider IDs and binding to the expected order, amount, currency and merchant support the receipt decision. Persistent event identity and transactional state changes support idempotent processing. Reversals need a separately reconciled state or adjustment record. A merchant should verify its payout independently through transaction reports and bank credits. Midtrans documents status lookup and callback validation and GoPay documents a merchant-side transaction number. These features are evidence from specific products [12]–[15].
+@figure 13
+@figure 14
+
+## X. Discussion
+RQ1 is answered by shared acceptance rules and regulated participant roles. RQ2 is answered by the structured code representation and documented static and dynamic workflows. RQ3 is answered at the logical level through the distinction between authentication, routing, confirmation, obligations and payout. RQ4 highlights partial alignment with the ASCII CRC baseline and several departures from public structural expectations. RQ5 turns on the provider’s independently maintained transaction state. A locally changed presentation can carry an amount and have a valid checksum while leaving order creation and reconciliation unestablished. RQ6 identifies CRC reuse, absent transaction binding, fragile status processing and downstream accounting ambiguity. The laboratory model supports the value of distinguishing these controls even when the fixture payload and the user interface appear consistent.
+
+## XI. Research Limitations
+The national technical and operational profile is not available in the examined public documents. The official EMV publisher catalog anchors the version and the accessible clause transcription supports the protocol discussion. A single repository cannot establish participant policies, security effectiveness or the actual settlement rail. The experiments use small, constructed inputs and one Windows host. The simulation estimates are conditional on uniform sampling. The reconciliation experiment uses a trusted snapshot and deliberately chosen scenarios, so perfect scores provide no estimate of real-world accuracy. Authorized provider conformance and runtime tests, live or sandbox transaction traces, multi-host measurements and settlement reconciliation remain pending. No human subjects, credentials or payments were used.
+
+## XII. Conclusion and Future Work
+QRIS interoperability depends on common acceptance data and coordinated participant roles. A payment payload initiates the process. Authoritative receipt and merchant payout require progressively stronger evidence from provider and accounting records. The inspected repository demonstrates local rendering and notification handling, with measured checksum limitations and no established provider binding. Future work can use authorized conformance materials, contractual status test vectors and anonymized participant traces to compare this conceptual lifecycle with recorded authorization, clearing, settlement and payout.
+
+@references
+
+## Appendix A. Reproducibility
+Run the seven automated tests, then execute the offline harness against the pinned Git object. The dataset includes individual TLV cases, 8,000 collision outcomes, 280 benchmark batches, 14 labelled receipt decisions and a ledger trace. The research log records provenance and QA. Figure numbers identify the same files in the technical report and in the figures directory.

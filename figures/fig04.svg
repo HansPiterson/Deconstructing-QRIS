@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="465.12pt" height="160.092pt" viewBox="0 0 465.12 160.092" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T18:55:44.234601</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 160.092 
+L 465.12 160.092 
+L 465.12 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 31.2336 68.100066 
+L 136.2864 68.100066 
+Q 143.8752 68.100066 143.8752 65.696742 
+L 143.8752 37.846458 
+Q 143.8752 35.443134 136.2864 35.443134 
+L 31.2336 35.443134 
+Q 23.6448 35.443134 23.6448 37.846458 
+L 23.6448 65.696742 
+Q 23.6448 68.100066 31.2336 68.100066 
+z
+" clip-path="url(#p6df5ba804e)" style="fill: #f4f7fa; stroke: #3f6584; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 180.0336 68.100066 
+L 285.0864 68.100066 
+Q 292.6752 68.100066 292.6752 65.696742 
+L 292.6752 37.846458 
+Q 292.6752 35.443134 285.0864 35.443134 
+L 180.0336 35.443134 
+Q 172.4448 35.443134 172.4448 37.846458 
+L 172.4448 65.696742 
+Q 172.4448 68.100066 180.0336 68.100066 
+z
+" clip-path="url(#p6df5ba804e)" style="fill: #f4f7fa; stroke: #3f6584; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 328.8336 68.100066 
+L 433.8864 68.100066 
+Q 441.4752 68.100066 441.4752 65.696742 
+L 441.4752 37.846458 
+Q 441.4752 35.443134 433.8864 35.443134 
+L 328.8336 35.443134 
+Q 321.2448 35.443134 321.2448 37.846458 
+L 321.2448 65.696742 
+Q 321.2448 68.100066 328.8336 68.100066 
+z
+" clip-path="url(#p6df5ba804e)" style="fill: #f4f7fa; stroke: #3f6584; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 31.2336 138.786066 
+L 136.2864 138.786066 
+Q 143.8752 138.786066 143.8752 136.382742 
+L 143.8752 108.532458 
+Q 143.8752 106.129134 136.2864 106.129134 
+L 31.2336 106.129134 
+Q 23.6448 106.129134 23.6448 108.532458 
+L 23.6448 136.382742 
+Q 23.6448 138.786066 31.2336 138.786066 
+z
+" clip-path="url(#p6df5ba804e)" style="fill: #f4f7fa; stroke: #6f8fa8; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 180.0336 138.786066 
+L 285.0864 138.786066 
+Q 292.6752 138.786066 292.6752 136.382742 
+L 292.6752 108.532458 
+Q 292.6752 106.129134 285.0864 106.129134 
+L 180.0336 106.129134 
+Q 172.4448 106.129134 172.4448 108.532458 
+L 172.4448 136.382742 
+Q 172.4448 138.786066 180.0336 138.786066 
+z
+" clip-path="url(#p6df5ba804e)" style="fill: #f4f7fa; stroke: #6f8fa8; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 328.8336 138.786066 
+L 433.8864 138.786066 
+Q 441.4752 138.786066 441.4752 136.382742 
+L 441.4752 108.532458 
+Q 441.4752 106.129134 433.8864 106.129134 
+L 328.8336 106.129134 
+Q 321.2448 106.129134 321.2448 108.532458 
+L 321.2448 136.382742 
+Q 321.2448 138.786066 328.8336 138.786066 
+z
+" clip-path="url(#p6df5ba804e)" style="fill: #f4f7fa; stroke: #6f8fa8; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: start; fill: #1f2933" x="17.3952" y="24.91092" transform="rotate(-0 17.3952 24.91092)">Static merchant-presented code</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: middle; fill: #1f2933" x="83.76" y="54.1296" transform="rotate(-0 83.76 54.1296)">Reusable display</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(205.437656 48.5046)">Payer supplies</text>
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(217.678359 59.7546)">amount</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(353.500078 48.5046)">Issuer initiates</text>
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(364.768359 59.7546)">payment</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 146.765684 51.7716 
+Q 158.158857 51.7716 168.378094 51.7716 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 164.178094 49.6716 
+L 168.378094 51.7716 
+L 164.178094 53.8716 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 295.565684 51.7716 
+Q 306.958857 51.7716 317.178094 51.7716 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 312.978094 49.6716 
+L 317.178094 51.7716 
+L 312.978094 53.8716 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'STIX Two Text', 'DejaVu Sans'; text-anchor: start; fill: #1f2933" x="17.3952" y="95.59692" transform="rotate(-0 17.3952 95.59692)">Dynamic merchant-presented code</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(57.088359 119.1906)">Merchant sets</text>
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(68.878359 130.4406)">amount</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(211.675781 119.1906)">Amount in</text>
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(204.131953 130.4406)">presented code</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(346.308516 119.1906)">Provider may bind</text>
+    <text style="font-size: 9px; font-family: 'STIX Two Text', 'DejaVu Sans'; fill: #1f2933" transform="translate(351.615 130.4406)">checkout intent</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 146.765684 122.4576 
+Q 158.158857 122.4576 168.378094 122.4576 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 164.178094 120.3576 
+L 168.378094 122.4576 
+L 164.178094 124.5576 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 295.565684 122.4576 
+Q 306.958857 122.4576 317.178094 122.4576 
+" style="fill: none; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 312.978094 120.3576 
+L 317.178094 122.4576 
+L 312.978094 124.5576 
+z
+" style="fill: #6f8fa8; stroke: #6f8fa8; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6df5ba804e">
+   <rect x="9.36" y="9.36" width="446.4" height="141.372"/>
+  </clipPath>
+ </defs>
+</svg>

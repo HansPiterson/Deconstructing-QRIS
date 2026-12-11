@@ -1,0 +1,14 @@
+case,fixture,expected,accepted,amount_present_in_lab_schema,root_fields
+primitive,9003LAB,True,True,False,1
+static_shape,9003LAB9101S,True,True,False,2
+dynamic_shape,9003LAB9101D9203125,True,True,True,3
+nested,94079003LAB,True,True,False,1
+unicode_value,9001é,True,True,False,1
+truncated_value,9004LAB,False,False,False,0
+truncated_header,90,False,False,False,0
+nondigit_length,90ABLAB,False,False,False,0
+zero_length,9000,False,False,False,0
+duplicate_root,9001X9001Y,False,False,False,0
+duplicate_nested,94109001X9001Y,False,False,False,0
+non_ascii_header,９001X,False,False,False,0
+empty,,False,False,False,0

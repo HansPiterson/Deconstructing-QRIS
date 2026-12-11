@@ -1,0 +1,237 @@
+{
+  "utc": "2026-12-11T17:37:44.315509+00:00",
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+  "logical_cores": 12,
+  "seed": 421912,
+  "fixtures": 13,
+  "fixture_agreement": 13,
+  "fixed_crc_vector": "29B1",
+  "identical_lab_input_unique_crc_count": 1,
+  "collisions": [
+    {
+      "n": 10,
+      "trials": 2000,
+      "hits": 0,
+      "estimate": 0.0,
+      "ci_low": 0,
+      "ci_high": 0.001917047281252829,
+      "theory": 0.0006864429787222356
+    },
+    {
+      "n": 100,
+      "trials": 2000,
+      "hits": 160,
+      "estimate": 0.08,
+      "ci_low": 0.06889957451773465,
+      "ci_high": 0.09271074519851774,
+      "theory": 0.07278449051888172
+    },
+    {
+      "n": 256,
+      "trials": 2000,
+      "hits": 844,
+      "estimate": 0.422,
+      "ci_low": 0.4005249865995476,
+      "ci_high": 0.44377407277632785,
+      "theory": 0.39267752673178724
+    },
+    {
+      "n": 500,
+      "trials": 2000,
+      "hits": 1711,
+      "estimate": 0.8555,
+      "ci_low": 0.8394090976870511,
+      "ci_high": 0.8702278816959782,
+      "theory": 0.8516807963375743
+    }
+  ],
+  "reconciliation": {
+    "status_only": {
+      "TP": 3,
+      "TN": 3,
+      "FP": 7,
+      "FN": 1,
+      "accuracy": 0.42857142857142855
+    },
+    "verified": {
+      "TP": 4,
+      "TN": 10,
+      "FP": 0,
+      "FN": 0,
+      "accuracy": 1.0
+    }
+  },
+  "reconciliation_n": 14,
+  "benchmarks": [
+    {
+      "operation": "tlv",
+      "bytes": 10,
+      "median_ns": 2015.4,
+      "p95_ns": 2368.28,
+      "median_ci_low_ns": 2002.6,
+      "median_ci_high_ns": 2033.6
+    },
+    {
+      "operation": "crc",
+      "bytes": 10,
+      "median_ns": 176.4,
+      "p95_ns": 237.6,
+      "median_ci_low_ns": 172.0,
+      "median_ci_high_ns": 231.0
+    },
+    {
+      "operation": "tlv",
+      "bytes": 40,
+      "median_ns": 8063.4,
+      "p95_ns": 9997.24,
+      "median_ci_low_ns": 7561.6,
+      "median_ci_high_ns": 8303.2
+    },
+    {
+      "operation": "crc",
+      "bytes": 40,
+      "median_ns": 266.0,
+      "p95_ns": 273.82,
+      "median_ci_low_ns": 266.0,
+      "median_ci_high_ns": 266.0
+    },
+    {
+      "operation": "tlv",
+      "bytes": 160,
+      "median_ns": 30235.4,
+      "p95_ns": 38325.16,
+      "median_ci_low_ns": 29570.6,
+      "median_ci_high_ns": 31729.6
+    },
+    {
+      "operation": "crc",
+      "bytes": 160,
+      "median_ns": 661.2,
+      "p95_ns": 721.32,
+      "median_ci_low_ns": 649.6,
+      "median_ci_high_ns": 668.8
+    },
+    {
+      "operation": "tlv",
+      "bytes": 480,
+      "median_ns": 101255.8,
+      "p95_ns": 121427.1,
+      "median_ci_low_ns": 95467.4,
+      "median_ci_high_ns": 105056.6
+    },
+    {
+      "operation": "crc",
+      "bytes": 480,
+      "median_ns": 1725.2,
+      "p95_ns": 1816.18,
+      "median_ci_low_ns": 1721.8,
+      "median_ci_high_ns": 1728.6
+    }
+  ],
+  "qr_roundtrip": {
+    "state": "complete",
+    "qrcode": "8.2",
+    "zxing_cpp": "3.2.2",
+    "cases": [
+      {
+        "characters": 18,
+        "pixels": 290,
+        "round_trip": true
+      },
+      {
+        "characters": 155,
+        "pixels": 530,
+        "round_trip": true
+      }
+    ]
+  },
+  "upstream": {
+    "commit": "7de54d9cde7780be4f79ff24fa9a688a544fa942",
+    "node": "v24.21.0",
+    "tree_files": 1272,
+    "vendor_files": 1266,
+    "lock_packages_including_root": 121,
+    "dependencies": {
+      "express": {
+        "manifest": "^4.18.2",
+        "lock": "4.21.2",
+        "vendored": "4.21.2"
+      },
+      "qrcode": {
+        "manifest": "^1.5.1",
+        "lock": "1.5.4",
+        "vendored": "1.5.4"
+      },
+      "body-parser": {
+        "manifest": "^1.20.2",
+        "lock": "1.20.3",
+        "vendored": "1.20.3"
+      },
+      "socket.io": {
+        "manifest": "^4.7.5",
+        "lock": "4.8.1",
+        "vendored": "4.8.1"
+      }
+    },
+    "source_checks": {
+      "prefix_only_mode_search": true,
+      "unscoped_currency_search": true,
+      "unscoped_amount_removal": true,
+      "unsigned_crc_over_code_units": true,
+      "numeric_coercion": true,
+      "memory_status": true,
+      "shared_broadcast": true,
+      "browser_identifier_from_suffix": true,
+      "client_plain_text_render": true,
+      "socket_client_loaded": true
+    },
+    "vectors": [
+      {
+        "text": "123456789",
+        "upstream": "29B1",
+        "suffix": "29B1",
+        "utf8_reference": "29B1",
+        "agreement": true
+      },
+      {
+        "text": "synthetic-lab",
+        "upstream": "F01B",
+        "suffix": "F01B",
+        "utf8_reference": "F01B",
+        "agreement": true
+      },
+      {
+        "text": "caf\u00e9",
+        "upstream": "271E",
+        "suffix": "271E",
+        "utf8_reference": "876B",
+        "agreement": false
+      },
+      {
+        "text": "LAB-\ud83d\ude00",
+        "upstream": "E070",
+        "suffix": "E070",
+        "utf8_reference": "B0C5",
+        "agreement": false
+      }
+    ],
+    "first_party_blob_ids": {
+      "README.md": "0ceeb501defe741da23d49425eabda2ae6797533",
+      "app.js": "4c42322b0b8ae362702163e57a86f5cfe05b8c7a",
+      "package-lock.json": "53b89e06aeafe7ee4862bdd53dd533f58c386316",
+      "package.json": "117c5ec5c9c75a1e06aa28d2448fc3ef4acc751a",
+      "public/index.html": "fa4e1d57ea5c3cd424b6cb63cf20418bfcd8254a",
+      "public/script.js": "96ec95c7a5ced73744438f0e5932fcf44ac72585"
+    }
+  },
+  "pending": [
+    "provider sandbox acceptance",
+    "QRIS certification",
+    "provider trace and settlement observation",
+    "upstream HTTP or socket integration execution",
+    "multi-host benchmark"
+  ],
+  "script_sha256": "c42a5e3d27fe4296e9b0ffc67f1500f51d2d1e003e9952fbf48706b09f68509e"
+}

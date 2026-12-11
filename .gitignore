@@ -1,0 +1,4 @@
+__pycache__/
+rerun-data/
+node_modules/
+paper/build/report.html

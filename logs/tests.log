@@ -1,0 +1,12 @@
+test_receipt_labels (test_experiments.LedgerTests.test_receipt_labels) ... ok
+test_repeated_receipt_does_not_post_twice (test_experiments.LedgerTests.test_repeated_receipt_does_not_post_twice) ... ok
+test_amount_presence (test_experiments.ProtocolTests.test_amount_presence) ... ok
+test_collision_model (test_experiments.ProtocolTests.test_collision_model) ... ok
+test_integrity_vector (test_experiments.ProtocolTests.test_integrity_vector) ... ok
+test_structure (test_experiments.ProtocolTests.test_structure) ... ok
+test_template_scope (test_experiments.ProtocolTests.test_template_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK

@@ -1,0 +1,60 @@
+[
+  {
+    "requested": "presented",
+    "prior": "created",
+    "result": "presented",
+    "applied": true
+  },
+  {
+    "requested": "authorized",
+    "prior": "presented",
+    "result": "authorized",
+    "applied": true
+  },
+  {
+    "requested": "paid",
+    "prior": "authorized",
+    "result": "paid",
+    "applied": true,
+    "provider_receivable": 125
+  },
+  {
+    "requested": "paid",
+    "prior": "paid",
+    "result": "paid",
+    "applied": false,
+    "provider_receivable": 125
+  },
+  {
+    "requested": "pending",
+    "prior": "paid",
+    "result": "paid",
+    "applied": false,
+    "provider_receivable": 125
+  },
+  {
+    "requested": "cleared",
+    "prior": "paid",
+    "result": "cleared",
+    "applied": true,
+    "provider_receivable": 125
+  },
+  {
+    "requested": "settled",
+    "prior": "cleared",
+    "result": "settled",
+    "applied": true,
+    "provider_receivable": 125,
+    "interparty_settled": 125
+  },
+  {
+    "requested": "disbursed",
+    "prior": "settled",
+    "result": "disbursed",
+    "applied": true,
+    "provider_receivable": 125,
+    "interparty_settled": 125,
+    "merchant_net": 123,
+    "fee": 2
+  }
+]
